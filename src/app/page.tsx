@@ -27,12 +27,12 @@ const clients = clientesReales.map((c) => ({
   video: c.video,
 }));
 
-// Servicios destacados con imagen (4 categorías principales)
+// Servicios destacados con imagen (categorías principales publicadas)
 const serviciosDestacados = [
   {
     title: "Diseño e Identidad Visual",
     desc: "Logos, diseños, vectorial, branding y edición de imágenes para que tu marca se vea profesional.",
-    img: "/img/services-branding.jpg",
+    img: "/img/services-identidad.jpg",
     href: "/servicios?cat=identidad-visual",
   },
   {
@@ -42,14 +42,8 @@ const serviciosDestacados = [
     href: "/servicios?cat=audiovisual",
   },
   {
-    title: "Pautas en Televisión",
-    desc: "Espacios publicitarios en televisión regional con creación de comerciales incluida.",
-    img: "/img/services-bg.png",
-    href: "/servicios?cat=television",
-  },
-  {
     title: "Gestión de Redes y Estrategia Digital",
-    desc: "Administración digital, diapositivas y sitios web para tu presencia en línea.",
+    desc: "Administración digital y diapositivas para tu presencia en línea.",
     img: "/img/services-redes.jpg",
     href: "/servicios?cat=redes",
   },
@@ -60,7 +54,7 @@ const pilares = [
     id: "identidad",
     title: "Diseño e Identidad Visual",
     intro: "Construimos marcas sólidas, memorables y con una presencia profesional que genera confianza desde el primer vistazo.",
-    image: "/img/services-branding.jpg",
+    image: "/img/services-identidad.jpg",
     gridCols: "sm:grid-cols-2",
     items: [
       { n: "Logos", d: "Logos únicos y profesionales que representan la esencia de tu marca.", href: "/servicios/logos" },
@@ -89,50 +83,14 @@ const pilares = [
     cta: "Creamos contenido con enfoque, estrategia y una visión clara de resultado",
   },
   {
-    id: "television",
-    title: "Televisión",
-    intro: "Cobertura desde Robledo en Medellín hasta San José de la Montaña, llegando a todo el norte de Antioquia con noticias y programas de la región. La oportunidad perfecta para publicitar tu marca. Nos encargamos de la creación completa de los comerciales y organizamos la programación según los objetivos de tu marca.",
-    image: "/img/services-bg.png",
-    gridCols: "sm:grid-cols-3",
-    items: [
-      {
-        n: "Pack Basic",
-        precio: "$300.000",
-        d: "Presencia regional ágil.",
-        features: ["7 días de emisión", "9 emisiones diarias", "2 comerciales", "Logística profesional"],
-        btnLabel: "Cotizar pack",
-        href: "https://wa.me/573242123300?text=Hola%20Rohlfing%20Concept%2C%20quiero%20cotizar%20el%20Pack%20Basic%20de%20televisi%C3%B3n.",
-      },
-      {
-        n: "Pack Supreme",
-        precio: "$600.000",
-        d: "Mayor alcance y frecuencia.",
-        features: ["14 días de emisión", "10 emisiones diarias", "3 comerciales", "Logística profesional"],
-        btnLabel: "Cotizar pack",
-        href: "https://wa.me/573242123300?text=Hola%20Rohlfing%20Concept%2C%20quiero%20cotizar%20el%20Pack%20Supreme%20de%20televisi%C3%B3n.",
-      },
-      {
-        n: "Pack Premier",
-        precio: "$900.000",
-        d: "Presencia continua mensual.",
-        features: ["30 días de emisión", "12 emisiones diarias", "5 comerciales", "Logística profesional"],
-        btnLabel: "Cotizar pack",
-        href: "https://wa.me/573242123300?text=Hola%20Rohlfing%20Concept%2C%20quiero%20cotizar%20el%20Pack%20Premier%20de%20televisi%C3%B3n.",
-      },
-    ],
-    beneficios: ["Llegue a la audiencia regional", "Combine TV y redes", "Transmita confianza", "Crezca con propósito"],
-    cta: "La pantalla local también es tu vitrina",
-  },
-  {
     id: "digital",
     title: "Gestión de Redes y Estrategia Digital",
-    intro: "Gestión constante para una presencia organizada y profesional: contenido, administración, presentaciones y desarrollo web que comunican mejor.",
+    intro: "Gestión constante para una presencia organizada y profesional: contenido, administración y presentaciones que comunican mejor.",
     image: "/img/services-redes.jpg",
-    gridCols: "sm:grid-cols-3",
+    gridCols: "sm:grid-cols-2",
     items: [
       { n: "Administración digital", d: "Gestión constante para una presencia digital más organizada y profesional.", href: "/servicios/administracion-digital" },
       { n: "Diapositivas", d: "Presentaciones visuales diseñadas para comunicar ideas de forma profesional.", href: "/servicios/diapositivas" },
-      { n: "Sitios web", d: "Desarrollo web a tu medida, de la mano de SAVEN · Beyond Possible.", href: "/servicios/sitios-web" },
     ],
     beneficios: ["Mantenga una presencia activa", "Comunique mejor su información", "Genere mayor confianza y organización", "Crezca con estrategia"],
     cta: "La presencia digital también define cómo se percibe tu marca",
@@ -260,7 +218,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.18, ease: EASE_OUT_EXPO }}
               className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2"
             >
-              {["Más de 400 proyectos", "Más de 2.3 millones de visualizaciones", "10 marcas activas"].map((proof) => (
+              {["Más de 400 proyectos", "Más de 3 millones de visualizaciones", "10 marcas activas"].map((proof) => (
                 <li key={proof} className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
                   <Checks size={14} weight="bold" className="flex-shrink-0 text-accent-hi" />
                   {proof}
@@ -333,7 +291,7 @@ export default function Home() {
               </div>
               <div className="absolute -left-2 sm:-left-4 md:-left-2 lg:-left-12 bottom-20 z-20 rounded-2xl border border-border-2 bg-white px-4 py-3 sm:px-5 sm:py-4 shadow-[0_16px_44px_rgba(12,19,34,0.16)] transition-transform duration-300 hover:translate-y-1">
                 <p className="text-[10px] text-muted-2 uppercase tracking-wider">Visualizaciones</p>
-                <p className="mt-0.5 text-2xl font-bold text-gradient-accent">2.3M</p>
+                <p className="mt-0.5 text-2xl font-bold text-gradient-accent">3M</p>
               </div>
             </div>
           </motion.div>
@@ -383,7 +341,7 @@ export default function Home() {
             Lo que hacemos por <span className="text-gradient-accent">tu marca</span>
           </motion.h2>
           <motion.p {...fadeIn(0.08)} className="mx-auto mt-4 max-w-[52ch] text-center text-base text-muted">
-            Cuatro disciplinas, un mismo objetivo: que tu negocio se vea y se sienta profesional.
+            Tres disciplinas, un mismo objetivo: que tu negocio se vea y se sienta profesional.
           </motion.p>
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

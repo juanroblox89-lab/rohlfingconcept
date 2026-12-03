@@ -1,6 +1,6 @@
 export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
-import { servicios } from "@/data/services";
+import { serviciosPublicos } from "@/data/services";
 
 const BASE = "https://rohlfingconcept.com";
 
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contacto", priority: 0.9, freq: "monthly" as const },
   ];
 
-  const serviciosRutas = servicios.map((s) => ({
+  const serviciosRutas = serviciosPublicos.map((s) => ({
     url: `${BASE}/servicios/${s.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

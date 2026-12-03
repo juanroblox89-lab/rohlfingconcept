@@ -13,6 +13,11 @@ export interface GrupoPacks {
 }
 
 export const paquetesGrupos: GrupoPacks[] = [
+  // ── Suspendidos de la oferta pública (conservar para revertir) ──────────────
+  // Grupo "television" (Pautas en televisión) y grupo "mixtos" (TV + redes)
+  // quedan comentados: solo se ofrecen paquetes de redes de Rohlfing Concept.
+  // Para reactivarlos, descomentar los bloques correspondientes.
+  /*
   {
     id: "television",
     titulo: "Pautas en televisión",
@@ -51,11 +56,12 @@ export const paquetesGrupos: GrupoPacks[] = [
       },
     ],
   },
+  */
   {
     id: "digital",
     titulo: "Publicidad digital",
     intro:
-      "Creamos y gestionamos contenido para redes sociales que mantiene activa tu marca, conecta con tu audiencia y convierte cada publicación en una oportunidad para crecer.", // TODO(cliente): confirmar contenido de paquetes fuera de San Pedro
+      "Creamos y gestionamos contenido para redes sociales que mantiene activa tu marca, conecta con tu audiencia y convierte cada publicación en una oportunidad para crecer.",
     nota: "Red social adicional +$30.000",
     packs: [
       {
@@ -92,11 +98,12 @@ export const paquetesGrupos: GrupoPacks[] = [
       },
     ],
   },
+  /*
   {
     id: "mixtos",
     titulo: "Packs mixtos (TV + redes)",
     intro:
-      "Llevamos tu marca a la televisión y las redes sociales con campañas integrales que combinan alcance, contenido y presencia para conectar con más personas.", // TODO(cliente): confirmar contenido de paquetes fuera de San Pedro
+      "Llevamos tu marca a la televisión y las redes sociales con campañas integrales que combinan alcance, contenido y presencia para conectar con más personas.",
     nota: "Red social adicional +$30.000",
     packs: [
       {
@@ -145,8 +152,13 @@ export const paquetesGrupos: GrupoPacks[] = [
       },
     ],
   },
+  */
 ];
 
-export const paquetesTelevision: Pack[] = paquetesGrupos[0].packs;
-export const paquetesDigitales: Pack[] = paquetesGrupos[1].packs;
-export const paquetesMixtos: Pack[] = paquetesGrupos[2].packs;
+// Alias conservados por compatibilidad. Los grupos suspendidos devuelven [].
+export const paquetesTelevision: Pack[] =
+  paquetesGrupos.find((g) => g.id === "television")?.packs ?? [];
+export const paquetesDigitales: Pack[] =
+  paquetesGrupos.find((g) => g.id === "digital")?.packs ?? [];
+export const paquetesMixtos: Pack[] =
+  paquetesGrupos.find((g) => g.id === "mixtos")?.packs ?? [];

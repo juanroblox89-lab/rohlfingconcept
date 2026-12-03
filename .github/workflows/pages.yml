@@ -29,15 +29,21 @@ jobs:
         run: |
           redir() { mkdir -p "out/$1"; printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s"><link rel="canonical" href="%s"><script>location.replace("%s")</script>' "$2" "$2" "$2" > "out/$1/index.html"; }
           redir servicios/grabacion-de-video /servicios/creacion-audiovisual/
+          redir servicios/pautas-en-television /servicios/
+          redir servicios/sitios-web /servicios/
           redir registro-de-marca /
           echo "www.rohlfingconcept.com" > out/CNAME
           touch out/.nojekyll
       - name: Publicar en la rama gh-pages
         run: |
-          cd out
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Publicación ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          git fetch origin gh-pages
+          destino="$RUNNER_TEMP/rohlfing-pages"
+          git worktree add --detach "$destino" FETCH_HEAD
+          rsync -a --delete --exclude=.git out/ "$destino/"
+          git -C "$destino" add -A
+          if git -C "$destino" diff --cached --quiet; then
+            echo "El sitio publicado ya contiene este build."
+            exit 0
+          fi
+          git -C "$destino" -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publicación ${GITHUB_SHA}"
+          git -C "$destino" push origin HEAD:gh-pages

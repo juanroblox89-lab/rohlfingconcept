@@ -10,6 +10,10 @@ const nextConfig: NextConfig = exportar
         return [
           { source: "/servicios/grabacion-de-video", destination: "/servicios/creacion-audiovisual", permanent: true },
           { source: "/registro-de-marca", destination: "/", permanent: true },
+          // Servicios suspendidos/retirados: cualquier ruta directa va al hub
+          // para que no se puedan contratar por URL antigua.
+          { source: "/servicios/pautas-en-television", destination: "/servicios", permanent: true },
+          { source: "/servicios/sitios-web", destination: "/servicios", permanent: true },
         ];
       },
     };

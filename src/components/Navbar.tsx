@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { CaretDown, List, X, WhatsappLogo } from "@phosphor-icons/react";
-import { servicios, gruposOrden } from "@/data/services";
+import { serviciosPublicos, gruposOrden } from "@/data/services";
 
 const WA_CTA =
   "https://wa.me/573242123300?text=Hola%20Rohlfing%20Concept%2C%20quiero%20cotizar%20un%20proyecto%20para%20mi%20marca.";
@@ -31,6 +31,15 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const servRef = useRef<HTMLDivElement>(null);
+  const [lastPath, setLastPath] = useState(pathname);
+
+  // Cerrar menús al cambiar de ruta (ajuste de estado durante el render,
+  // sin efecto en cascada). React lo reaplica en el mismo commit.
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+    setServOpen(false);
+  }
 
   // Activo en rutas reales; /servicios cubre también /servicios/[slug]
   const isActive = (href: string) =>
@@ -60,11 +69,7 @@ export default function Navbar() {
     return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, [servOpen]);
 
-  // Cerrar menús al cambiar de ruta
-  useEffect(() => {
-    setOpen(false);
-    setServOpen(false);
-  }, [pathname]);
+  // Cerrar menús al cambiar de ruta: se maneja arriba durante el render.
 
   const handleMouseEnter = () => {
     if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
@@ -164,7 +169,7 @@ export default function Navbar() {
                           {grupo}
                         </Link>
                         <ul className="mt-3 space-y-2">
-                          {servicios
+                          {serviciosPublicos
                             .filter((s) => s.grupo === grupo && s.slug !== "grabacion-de-video")
                             .map((s) => (
                               <li key={s.slug}>
@@ -264,7 +269,7 @@ export default function Navbar() {
                         {grupo}
                       </Link>
                       <ul className="mt-1 space-y-1">
-                        {servicios
+                        {serviciosPublicos
                           .filter((s) => s.grupo === grupo && s.slug !== "grabacion-de-video")
                           .map((s) => (
                             <li key={s.slug}>

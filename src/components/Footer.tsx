@@ -5,7 +5,7 @@ import {
   InstagramLogo,
   EnvelopeSimple,
 } from "@phosphor-icons/react/dist/ssr";
-import { servicios } from "@/data/services";
+import { serviciosPublicos } from "@/data/services";
 
 const navLinks = [
   { label: "Servicios y precios",    href: "/servicios" },
@@ -16,8 +16,8 @@ const navLinks = [
   { label: "Contacto",               href: "/contacto" },
 ];
 
-// Lista dinámica desde @/data/services (excluyendo alias)
-const servicioLinks = servicios
+// Lista dinámica desde @/data/services (solo servicios públicos, sin alias)
+const servicioLinks = serviciosPublicos
   .filter((s) => s.slug !== "grabacion-de-video")
   .map((s) => ({ label: s.nombre, href: `/servicios/${s.slug}` }));
 

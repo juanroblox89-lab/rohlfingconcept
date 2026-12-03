@@ -467,8 +467,8 @@ export const servicios: Servicio[] = [
         ],
         carrusel: {
           titulo: "Carrusel de posts gráficos",
-          desc: "Carrusel de posts gráficos para redes sociales: varias piezas conectadas en una sola publicación.",
-          boton: "Cotizar carrusel", // TODO(cliente): precio del carrusel
+          desc: "Carrusel de posts gráficos para redes sociales: varias piezas conectadas en una sola publicación. Disponible en 3, 5, 7 o 10 diapositivas, con el mismo estilo visual del resto de tu contenido.",
+          boton: "Cotizar carrusel", // Precio a cotizar según número de diapositivas (fuente pública: Wix blank-4).
         },
       },
     ],
@@ -1118,7 +1118,7 @@ export const servicios: Servicio[] = [
 export const gruposOrden: GrupoServicio[] = [
   "Diseño e Identidad Visual",
   "Producción Audiovisual",
-  "Pautas en Televisión",
+  // "Pautas en Televisión" — suspendida de la oferta pública (ver SERVICIOS_OCULTOS).
   "Gestión de Redes y Estrategia Digital",
 ];
 
@@ -1142,17 +1142,12 @@ export const categoriasData: Record<string, CategoriaInfo> = {
     resumen: "Edición de video, contenido digital, creación audiovisual y animación de logo.",
     slugs: ["edicion-de-video", "contenido-digital", "creacion-audiovisual", "animacion-de-logo"],
   },
-  "television": {
-    id: "television",
-    nombre: "Pautas en Televisión",
-    resumen: "Espacios publicitarios en televisión regional con creación de comerciales incluida.",
-    slugs: ["pautas-en-television"],
-  },
+  // "television": suspendida de la oferta pública (ver SERVICIOS_OCULTOS).
   "redes": {
     id: "redes",
     nombre: "Gestión de Redes y Estrategia Digital",
-    resumen: "Administración digital, diapositivas y sitios web para tu presencia en línea.",
-    slugs: ["administracion-digital", "diapositivas", "sitios-web"],
+    resumen: "Administración digital y diapositivas para tu presencia en línea.",
+    slugs: ["administracion-digital", "diapositivas"],
   },
 };
 
@@ -1176,6 +1171,25 @@ export const COMPROMISO_INTRO =
 export function getServicio(slug: string): Servicio | undefined {
   return servicios.find((s) => s.slug === slug);
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VISIBILIDAD PÚBLICA (centralizada)
+// Servicios suspendidos o retirados de la oferta pública. Se conservan en
+// `servicios` para poder revertir con facilidad: basta quitar el slug de aquí.
+//   - "pautas-en-television": suspendida toda oferta de televisión.
+//   - "sitios-web": retirada de la oferta de servicios.
+// Cualquier ruta directa a un slug oculto redirige a /servicios (ver next.config).
+// ─────────────────────────────────────────────────────────────────────────────
+export const SERVICIOS_OCULTOS: string[] = ["pautas-en-television", "sitios-web"];
+
+export function servicioVisible(slug: string): boolean {
+  return !SERVICIOS_OCULTOS.includes(slug);
+}
+
+// Lista pública de servicios (filtra los ocultos).
+export const serviciosPublicos: Servicio[] = servicios.filter((s) =>
+  servicioVisible(s.slug),
+);
 
 // WhatsApp con mensaje prellenado por servicio/plan
 export function waLink(mensaje: string): string {

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { servicios, getServicio } from "@/data/services";
+import { serviciosPublicos, getServicio, servicioVisible } from "@/data/services";
 import ServicioDetalleClient from "./ServicioDetalleClient";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return servicios.map((s) => ({ slug: s.slug }));
+  return serviciosPublicos.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const s = getServicio(slug);
+  const s = servicioVisible(slug) ? getServicio(slug) : undefined;
   if (!s)
     return {
       title: "No encontrado | Rohlfing Concept",
@@ -26,12 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicioPage({ params }: Props) {
   const { slug } = await params;
-  const servicio = getServicio(slug);
+  const servicio = servicioVisible(slug) ? getServicio(slug) : undefined;
   if (!servicio) notFound();
 
   const otros = [
-    ...servicios.filter((s) => s.slug !== slug && s.grupo === servicio!.grupo),
-    ...servicios.filter((s) => s.slug !== slug && s.grupo !== servicio!.grupo),
+    ...serviciosPublicos.filter((s) => s.slug !== slug && s.grupo === servicio.grupo),
+    ...serviciosPublicos.filter((s) => s.slug !== slug && s.grupo !== servicio.grupo),
   ].slice(0, 6);
   return <ServicioDetalleClient servicio={servicio} otros={otros} />;
 }

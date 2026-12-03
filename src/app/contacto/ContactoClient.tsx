@@ -22,10 +22,8 @@ const servicios = [
   "Contenido digital",
   "Creación audiovisual",
   "Animación de logo",
-  "Pautas en televisión",
   "Administración digital",
   "Diapositivas",
-  "Sitios web",
   "Otro",
 ];
 

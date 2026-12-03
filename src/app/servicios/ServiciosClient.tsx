@@ -4,16 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
-import { ArrowRight, WhatsappLogo, Package, Check, Television } from "@phosphor-icons/react";
+import { ArrowRight, WhatsappLogo, Package } from "@phosphor-icons/react";
 import {
   servicios,
-  gruposOrden,
   waLink,
   type GrupoServicio,
   type Servicio,
 } from "@/data/services";
-import { paquetesGrupos } from "@/data/paquetes";
-import { getSavenLink } from "@/data/enlaces";
 
 // Tupla tipada requerida por motion (evita error TS2322 en build de producción)
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -51,21 +48,13 @@ const CATEGORIAS_CONFIG: Record<
       "Edición de video, contenido digital, creación audiovisual y animación de logo.",
     ordenSlugs: ["edicion-de-video", "contenido-digital", "creacion-audiovisual", "animacion-de-logo"],
   },
-  "television": {
-    id: "television",
-    grupo: "Pautas en Televisión",
-    nombre: "Pautas en Televisión",
-    descripcion:
-      "Espacios publicitarios en televisión regional con creación de comerciales incluida.",
-    ordenSlugs: ["pautas-en-television"],
-  },
   "redes": {
     id: "redes",
     grupo: "Gestión de Redes y Estrategia Digital",
     nombre: "Gestión de Redes y Estrategia Digital",
     descripcion:
-      "Administración digital, diapositivas y sitios web para tu presencia en línea.",
-    ordenSlugs: ["administracion-digital", "diapositivas", "sitios-web"],
+      "Administración digital y diapositivas para tu presencia en línea.",
+    ordenSlugs: ["administracion-digital", "diapositivas"],
   },
 };
 
@@ -80,8 +69,6 @@ export default function ServiciosClient() {
       .map((slug) => servicios.find((s) => s.slug === slug))
       .filter((s): s is Servicio => s !== undefined);
   };
-
-  const tvPacks = paquetesGrupos.find((g) => g.id === "television")?.packs ?? [];
 
   return (
     <main className="min-h-screen">
@@ -184,7 +171,6 @@ export default function ServiciosClient() {
 
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {getServiciosPorCategoria(categoriaActiva.ordenSlugs).map((s, i) => {
-                const isSitios = s.slug === "sitios-web";
                 return (
                   <motion.div key={s.slug} {...fadeUp(i * 0.05)}>
                     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-2 bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_12px_36px_rgba(37,99,235,0.15)]">
@@ -206,11 +192,6 @@ export default function ServiciosClient() {
                         <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
                           {s.resumen}
                         </p>
-                        {isSitios && (
-                          <p className="mt-3 text-[11px] font-medium text-accent-hi">
-                            Desarrollado por SAVEN · Beyond Possible
-                          </p>
-                        )}
                         <div className="mt-5 flex items-center justify-between border-t border-border/50 pt-4">
                           <span className="text-sm text-muted-2">
                             {s.desde && s.desde !== "A cotizar" ? (
@@ -236,52 +217,12 @@ export default function ServiciosClient() {
               })}
             </div>
 
-            {/* Para Televisión: mostrar directamente los 3 packs si está en la categoría */}
-            {categoriaActiva.id === "television" && tvPacks.length > 0 && (
-              <div className="mt-16 rounded-2xl border border-border-2 bg-surface p-8 md:p-10">
-                <div className="flex items-center gap-3">
-                  <Television size={24} className="text-accent-hi" />
-                  <h3 className="text-xl font-bold">Packs de Pautas en Televisión (Mi Canal)</h3>
-                </div>
-                <p className="mt-2 text-sm text-muted max-w-xl">
-                  Transmisión y comerciales incluidos con cobertura en todo el Norte de Antioquia.
-                </p>
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
-                  {tvPacks.map((pk) => (
-                    <div
-                      key={pk.nombre}
-                      className="rounded-xl border border-border-2 bg-background p-6 flex flex-col justify-between"
-                    >
-                      <div>
-                        <h4 className="text-base font-bold">{pk.nombre}</h4>
-                        <p className="mt-2 text-2xl font-bold text-gradient-accent">{pk.precio}</p>
-                        <ul className="mt-4 space-y-2">
-                          {pk.incluye.map((inc) => (
-                            <li key={inc} className="flex items-start gap-2 text-xs text-muted">
-                              <Check size={14} className="mt-0.5 text-accent-hi flex-shrink-0" />
-                              {inc}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <a
-                        href={waLink(`Hola Rohlfing Concept, me interesa el ${pk.nombre} de televisión (${pk.precio}).`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-6 inline-flex min-h-[40px] items-center justify-center rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-accent-hi transition-colors"
-                      >
-                        Cotizar pack
-                      </a>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            {/* Televisión suspendida: no se muestran packs de TV. */}
           </div>
         ) : (
           /* Vista de todas las categorías agrupadas */
           <div className="space-y-20">
-            {Object.values(CATEGORIAS_CONFIG).map((cat, gi) => (
+            {Object.values(CATEGORIAS_CONFIG).map((cat) => (
               <div key={cat.id} id={cat.id} className="scroll-mt-36">
                 <div className="flex flex-wrap items-end justify-between gap-4 mb-6 border-b border-border/40 pb-4">
                   <div>
@@ -303,7 +244,6 @@ export default function ServiciosClient() {
 
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {getServiciosPorCategoria(cat.ordenSlugs).map((s, i) => {
-                    const isSitios = s.slug === "sitios-web";
                     return (
                       <motion.div key={s.slug} {...fadeUp(i * 0.04)}>
                         <Link
@@ -328,11 +268,6 @@ export default function ServiciosClient() {
                             <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted">
                               {s.resumen}
                             </p>
-                            {isSitios && (
-                              <p className="mt-2 text-[11px] font-medium text-accent-hi">
-                                Desarrollado por SAVEN · Beyond Possible
-                              </p>
-                            )}
                             <div className="mt-5 flex items-center justify-between border-t border-border/50 pt-4">
                               <span className="text-xs text-muted-2">
                                 {s.desde && s.desde !== "A cotizar" ? (

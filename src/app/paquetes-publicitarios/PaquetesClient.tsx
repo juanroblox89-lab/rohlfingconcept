@@ -10,8 +10,6 @@ const faqs = [
   { q: "¿Puedo cambiar de plan?",            a: "Puedes escalar o ajustar tu plan al inicio de cada mes sin problema." },
   { q: "¿Qué redes sociales manejan?",      a: "Instagram, TikTok, Facebook y YouTube. La red adicional tiene un costo de +$30.000/mes." },
   { q: "¿Cómo es el pago?",                 a: "Mensual anticipado, por transferencia bancaria o efectivo." },
-  { q: "¿En qué canal se transmite la pauta?", a: "En Mi Canal, televisión regional." },
-  { q: "¿Qué incluyen los packs mixtos?",   a: "Combinan un pack de TV y uno digital con su desglose completo." },
 ];
 
 const WA_BASE = "https://wa.me/573242123300";
@@ -32,7 +30,7 @@ export default function PaquetesClient() {
     [],
   );
 
-  const [pack, setPack] = useState("Pack I Publicitario");
+  const [pack, setPack] = useState("Pack Inicial");
   const [ciudad, setCiudad] = useState("");
   const ultimoEnvio = useRef(0);
 

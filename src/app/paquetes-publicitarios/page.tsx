@@ -3,7 +3,7 @@ import PaquetesClient from "./PaquetesClient";
 
 export const metadata: Metadata = {
   title: "Paquetes publicitarios | Rohlfing Concept",
-  description: "Pautas en televisión, publicidad digital y packs mixtos para impulsar tu marca.",
+  description: "Paquetes de publicidad digital para impulsar tu marca en redes sociales.",
   alternates: { canonical: "https://rohlfingconcept.com/paquetes-publicitarios" },
 };
 

@@ -90,7 +90,7 @@ export default function ProyectosClient() {
           <motion.div {...fadeUp(0.14)} className="mt-10 flex flex-wrap gap-8">
             {[
               { v: "+400", l: "Proyectos" },
-              { v: "2.3M", l: "Visualizaciones" },
+              { v: "3M", l: "Visualizaciones" },
               { v: "10", l: "Marcas activas" },
             ].map((s) => (
               <div key={s.l} className="border-l-2 border-accent/30 pl-5">

@@ -10,14 +10,13 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://rohlfingconcept.com"),
   title: "Rohlfing Concept | Agencia Creativa",
   description:
-    "Agencia creativa: diseño, producción audiovisual, pautas en televisión y gestión de redes. Creamos contenido, desarrollamos identidades y fortalecemos la presencia de cada marca.",
+    "Agencia creativa: diseño, producción audiovisual y gestión de redes. Creamos contenido, desarrollamos identidades y fortalecemos la presencia de cada marca.",
   keywords: [
     "agencia creativa",
     "diseño gráfico",
     "branding",
     "contenido audiovisual",
     "producción audiovisual",
-    "pautas en televisión",
     "gestión de redes",
     "Colombia",
   ],
